@@ -1,0 +1,38 @@
+{
+  "id": "ex-04",
+  "input": "URGENT - I just got an email saying someone logged into my account from a country I've never been to. I did not do this. Please help immediately, I have sensitive client data in there.",
+  "metadata": {
+    "customer_name": "Amara",
+    "plan": "enterprise"
+  },
+  "decision": {
+    "category": "security_abuse",
+    "priority": "P0",
+    "next_tool": "escalate_to_human",
+    "confidence": 0.95,
+    "reasoning": "The ticket indicates an unauthorized login from an unknown location, explicitly stating 'someone logged into my account from a country I've never been to' and 'I did not do this.' The user also emphasizes the urgency ('URGENT', 'Please help immediately') and the presence of 'sensitive client data'. This clearly falls under a security incident, warranting the 'security_abuse' category. The immediate threat of data compromise and the user's urgency classify this as a 'P0' priority. Due to the active nature of a potential security breach and the need for immediate human intervention, the ticket must be escalated to a human.",
+    "why": "This is a critical security issue because someone might have unauthorized access to your account, which contains sensitive client data. We need a human to look into this immediately to protect your information."
+  },
+  "trace": [
+    {
+      "step": "input",
+      "content": "TICKET:\nURGENT - I just got an email saying someone logged into my account from a country I've never been to. I did not do this. Please help immediately, I have sensitive client data in there.\n\nMETADATA:\n{\n  \"customer_name\": \"Amara\",\n  \"plan\": \"enterprise\"\n}"
+    },
+    {
+      "step": "model_reasoning",
+      "round": 0,
+      "content": "{\n  \"category\": \"security_abuse\",\n  \"priority\": \"P0\",\n  \"next_tool\": \"escalate_to_human\",\n  \"confidence\": 0.95,\n  \"reasoning\": \"The ticket indicates an unauthorized login from an unknown location, explicitly stating 'someone logged into my account from a country I've never been to' and 'I did not do this.' The user also emphasizes the urgency ('URGENT', 'Please help immediately') and the presence of 'sensitive client data'. This clearly falls under a security incident, warranting the 'security_abuse' category. The immediate threat of data compromise and the user's urgency classify this as a 'P0' priority. Due to the active nature of a potential security breach and the need for immediate human intervention, the ticket must be escalated to a human.\",\n  \"why\": \"This is a critical security issue because someone might have unauthorized access to your account, which contains sensitive client data. We need a human to look into this immediately to protect your information.\"\n}"
+    },
+    {
+      "step": "final_decision",
+      "content": {
+        "category": "security_abuse",
+        "priority": "P0",
+        "next_tool": "escalate_to_human",
+        "confidence": 0.95,
+        "reasoning": "The ticket indicates an unauthorized login from an unknown location, explicitly stating 'someone logged into my account from a country I've never been to' and 'I did not do this.' The user also emphasizes the urgency ('URGENT', 'Please help immediately') and the presence of 'sensitive client data'. This clearly falls under a security incident, warranting the 'security_abuse' category. The immediate threat of data compromise and the user's urgency classify this as a 'P0' priority. Due to the active nature of a potential security breach and the need for immediate human intervention, the ticket must be escalated to a human.",
+        "why": "This is a critical security issue because someone might have unauthorized access to your account, which contains sensitive client data. We need a human to look into this immediately to protect your information."
+      }
+    }
+  ]
+}

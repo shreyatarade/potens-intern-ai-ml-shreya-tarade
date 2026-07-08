@@ -1,0 +1,58 @@
+[
+  {
+    "id": "t-1001",
+    "text": "The app keeps crashing whenever I try to upload a video file bigger than 20MB.",
+    "category": "bug_report",
+    "priority": "P2",
+    "resolution_summary": "Confirmed known upload-size bug, workaround (compress file) given, ticket closed as duplicate of ENG-4471."
+  },
+  {
+    "id": "t-1002",
+    "text": "I was charged twice for my monthly subscription this morning.",
+    "category": "billing_issue",
+    "priority": "P1",
+    "resolution_summary": "Duplicate charge confirmed, refund issued within 4 business days."
+  },
+  {
+    "id": "t-1003",
+    "text": "I can't log in, it says my 2FA code is invalid and I lost my old phone.",
+    "category": "account_access",
+    "priority": "P1",
+    "resolution_summary": "Identity verified via backup email, 2FA reset manually by support."
+  },
+  {
+    "id": "t-1004",
+    "text": "I got an email saying someone logged into my account from Russia, I'm in Canada.",
+    "category": "security_abuse",
+    "priority": "P0",
+    "resolution_summary": "All sessions force-expired, password reset required, no data exfiltration found."
+  },
+  {
+    "id": "t-1005",
+    "text": "Would be great if you added a dark mode, my eyes hurt at night.",
+    "category": "feature_request",
+    "priority": "P2",
+    "resolution_summary": "Logged as +1 on existing roadmap item, no ETA given."
+  },
+  {
+    "id": "t-1006",
+    "text": "What plans do you offer for teams larger than 50 people?",
+    "category": "general_inquiry",
+    "priority": "P2",
+    "resolution_summary": "Routed to sales, pricing sheet sent."
+  },
+  {
+    "id": "t-1007",
+    "text": "Export button does nothing when I click it in Safari.",
+    "category": "bug_report",
+    "priority": "P2",
+    "resolution_summary": "Known Safari popup-blocker issue, workaround given."
+  },
+  {
+    "id": "t-1008",
+    "text": "All 40 of my company's accounts are locked out at once, we cannot work.",
+    "category": "account_access",
+    "priority": "P0",
+    "resolution_summary": "Escalated to eng, traced to an expired SSO certificate, hotfixed same day."
+  }
+]

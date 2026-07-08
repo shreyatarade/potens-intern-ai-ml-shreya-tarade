@@ -1,0 +1,63 @@
+{
+  "id": "ex-02",
+  "input": "I just noticed I was billed twice for my subscription this month, once on the 1st and once on the 2nd. Please refund the extra charge.",
+  "metadata": {
+    "customer_name": "Daniel",
+    "plan": "team"
+  },
+  "decision": {
+    "category": "billing_issue",
+    "priority": "P1",
+    "next_tool": "draft_acknowledgment",
+    "confidence": 0.95,
+    "reasoning": "The user explicitly states they were billed twice for their subscription and requests a refund, which is a clear billing issue. A knowledge base lookup for 'double billing subscription' confirmed a known issue regarding duplicate charges. This issue directly impacts a single user with financial implications, thus it warrants a P1 priority. Since the issue is understood and categorized, drafting an acknowledgment is the appropriate next step.",
+    "why": "This is a high-priority billing issue because you were charged twice for your subscription. We have identified this as a known duplicate billing problem and will draft an acknowledgment to confirm we're looking into it and getting it resolved for you."
+  },
+  "trace": [
+    {
+      "step": "input",
+      "content": "TICKET:\nI just noticed I was billed twice for my subscription this month, once on the 1st and once on the 2nd. Please refund the extra charge.\n\nMETADATA:\n{\n  \"customer_name\": \"Daniel\",\n  \"plan\": \"team\"\n}"
+    },
+    {
+      "step": "tool_call",
+      "round": 0,
+      "tool": "knowledge_base_lookup",
+      "arguments": {
+        "query": "double billing subscription"
+      }
+    },
+    {
+      "step": "tool_result",
+      "round": 0,
+      "tool": "knowledge_base_lookup",
+      "result": {
+        "query": "double billing subscription",
+        "matches_found": 1,
+        "matches": [
+          {
+            "id": "kb-002",
+            "title": "Duplicate charge after failed payment retry",
+            "category_hint": "billing_issue",
+            "resolution": "Known billing-gateway bug where a retried payment can post twice. Finance auto-refunds duplicates within 3-5 business days once flagged."
+          }
+        ]
+      }
+    },
+    {
+      "step": "model_reasoning",
+      "round": 1,
+      "content": "{\n  \"category\": \"billing_issue\",\n  \"priority\": \"P1\",\n  \"next_tool\": \"draft_acknowledgment\",\n  \"confidence\": 0.95,\n  \"reasoning\": \"The user explicitly states they were billed twice for their subscription and requests a refund, which is a clear billing issue. A knowledge base lookup for 'double billing subscription' confirmed a known issue regarding duplicate charges. This issue directly impacts a single user with financial implications, thus it warrants a P1 priority. Since the issue is understood and categorized, drafting an acknowledgment is the appropriate next step.\",\n  \"why\": \"This is a high-priority billing issue because you were charged twice for your subscription. We have identified this as a known duplicate billing problem and will draft an acknowledgment to confirm we're looking into it and getting it resolved for you.\"\n}"
+    },
+    {
+      "step": "final_decision",
+      "content": {
+        "category": "billing_issue",
+        "priority": "P1",
+        "next_tool": "draft_acknowledgment",
+        "confidence": 0.95,
+        "reasoning": "The user explicitly states they were billed twice for their subscription and requests a refund, which is a clear billing issue. A knowledge base lookup for 'double billing subscription' confirmed a known issue regarding duplicate charges. This issue directly impacts a single user with financial implications, thus it warrants a P1 priority. Since the issue is understood and categorized, drafting an acknowledgment is the appropriate next step.",
+        "why": "This is a high-priority billing issue because you were charged twice for your subscription. We have identified this as a known duplicate billing problem and will draft an acknowledgment to confirm we're looking into it and getting it resolved for you."
+      }
+    }
+  ]
+}

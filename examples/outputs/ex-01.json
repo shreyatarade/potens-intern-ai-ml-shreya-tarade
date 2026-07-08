@@ -1,0 +1,63 @@
+{
+  "id": "ex-01",
+  "input": "Hi, the app crashes every single time I try to upload a video over 20MB. Really frustrating, been happening for 3 days.",
+  "metadata": {
+    "customer_name": "Priya",
+    "plan": "pro"
+  },
+  "decision": {
+    "category": "bug_report",
+    "priority": "P1",
+    "next_tool": "draft_acknowledgment",
+    "confidence": 0.9,
+    "reasoning": "The ticket describes an app crash when uploading videos over 20MB. A knowledge base lookup for \"app crashes video upload 20MB\" returned a known issue (kb-001) about the app crashing on file uploads over 25MB due to a client-side timeout, with a workaround to compress or split the file. This directly matches the user's report.",
+    "why": "This is a known issue where the app crashes when you try to upload large videos. We have a workaround and are working on a fix."
+  },
+  "trace": [
+    {
+      "step": "input",
+      "content": "TICKET:\nHi, the app crashes every single time I try to upload a video over 20MB. Really frustrating, been happening for 3 days.\n\nMETADATA:\n{\n  \"customer_name\": \"Priya\",\n  \"plan\": \"pro\"\n}"
+    },
+    {
+      "step": "tool_call",
+      "round": 0,
+      "tool": "knowledge_base_lookup",
+      "arguments": {
+        "query": "app crashes video upload 20MB"
+      }
+    },
+    {
+      "step": "tool_result",
+      "round": 0,
+      "tool": "knowledge_base_lookup",
+      "result": {
+        "query": "app crashes video upload 20MB",
+        "matches_found": 1,
+        "matches": [
+          {
+            "id": "kb-001",
+            "title": "App crashes on file upload over 25MB",
+            "category_hint": "bug_report",
+            "resolution": "Known issue tracked as ENG-4471. Files over 25MB hit a client-side timeout. Fix is scheduled, workaround is to compress the file or split it."
+          }
+        ]
+      }
+    },
+    {
+      "step": "model_reasoning",
+      "round": 1,
+      "content": "{\"category\": \"bug_report\", \"priority\": \"P1\", \"next_tool\": \"draft_acknowledgment\", \"confidence\": 0.9, \"reasoning\": \"The ticket describes an app crash when uploading videos over 20MB. A knowledge base lookup for \\\"app crashes video upload 20MB\\\" returned a known issue (kb-001) about the app crashing on file uploads over 25MB due to a client-side timeout, with a workaround to compress or split the file. This directly matches the user's report.\", \"why\": \"This is a known issue where the app crashes when you try to upload large videos. We have a workaround and are working on a fix.\"}"
+    },
+    {
+      "step": "final_decision",
+      "content": {
+        "category": "bug_report",
+        "priority": "P1",
+        "next_tool": "draft_acknowledgment",
+        "confidence": 0.9,
+        "reasoning": "The ticket describes an app crash when uploading videos over 20MB. A knowledge base lookup for \"app crashes video upload 20MB\" returned a known issue (kb-001) about the app crashing on file uploads over 25MB due to a client-side timeout, with a workaround to compress or split the file. This directly matches the user's report.",
+        "why": "This is a known issue where the app crashes when you try to upload large videos. We have a workaround and are working on a fix."
+      }
+    }
+  ]
+}

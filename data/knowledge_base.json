@@ -1,0 +1,44 @@
+[
+  {
+    "id": "kb-001",
+    "title": "App crashes on file upload over 25MB",
+    "keywords": ["crash", "upload", "file", "large file", "freeze"],
+    "category_hint": "bug_report",
+    "resolution": "Known issue tracked as ENG-4471. Files over 25MB hit a client-side timeout. Fix is scheduled, workaround is to compress the file or split it."
+  },
+  {
+    "id": "kb-002",
+    "title": "Duplicate charge after failed payment retry",
+    "keywords": ["double charge", "charged twice", "duplicate", "billing", "payment"],
+    "category_hint": "billing_issue",
+    "resolution": "Known billing-gateway bug where a retried payment can post twice. Finance auto-refunds duplicates within 3-5 business days once flagged."
+  },
+  {
+    "id": "kb-003",
+    "title": "2FA reset requests",
+    "keywords": ["2fa", "locked out", "cannot log in", "authenticator", "lost phone"],
+    "category_hint": "account_access",
+    "resolution": "Standard identity-verification flow required before disabling 2FA. Cannot be done from a support macro alone."
+  },
+  {
+    "id": "kb-004",
+    "title": "Suspicious login alerts",
+    "keywords": ["suspicious login", "hacked", "unauthorized access", "unknown device"],
+    "category_hint": "security_abuse",
+    "resolution": "Immediately force-expire all sessions and require password reset. Treat as active compromise until proven otherwise."
+  },
+  {
+    "id": "kb-005",
+    "title": "Dark mode / theming requests",
+    "keywords": ["dark mode", "theme", "customize colors", "ui request"],
+    "category_hint": "feature_request",
+    "resolution": "On the public roadmap, no committed date. Log the request with a +1 to the existing roadmap item."
+  },
+  {
+    "id": "kb-006",
+    "title": "Export/download not working in Safari",
+    "keywords": ["export", "download", "safari", "not working", "button does nothing"],
+    "category_hint": "bug_report",
+    "resolution": "Known Safari-specific popup-blocker issue. Workaround: allow pop-ups for the site or use Chrome/Firefox."
+  }
+]
