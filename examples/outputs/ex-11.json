@@ -1,0 +1,56 @@
+{
+  "id": "ex-11",
+  "input": "Someone claiming to be from your support team called me on the phone asking for my password to 'verify my account'. Is this legit?",
+  "metadata": {
+    "customer_name": "Ben",
+    "plan": "team"
+  },
+  "decision": {
+    "category": "security_abuse",
+    "priority": "P0",
+    "next_tool": "escalate_to_human",
+    "confidence": 0.95,
+    "reasoning": "The user reported a phone call asking for their password to 'verify their account'. This is a clear social engineering attempt and a serious security risk. Therefore, it's classified as 'security_abuse' with 'P0' priority due to the critical nature of a potential account compromise. I've chosen to escalate to a human reviewer immediately due to the security implications.",
+    "why": "This ticket describes a phone call where someone asked for your password, which is a common scam. We never ask for your password over the phone, so this is a serious security concern that needs to be reviewed by a human expert immediately to protect your account."
+  },
+  "trace": [
+    {
+      "step": "input",
+      "content": "TICKET:\nSomeone claiming to be from your support team called me on the phone asking for my password to 'verify my account'. Is this legit?\n\nMETADATA:\n{\n  \"customer_name\": \"Ben\",\n  \"plan\": \"team\"\n}"
+    },
+    {
+      "step": "tool_call",
+      "round": 0,
+      "tool": "escalate_to_human",
+      "arguments": {
+        "reason": "Potential social engineering/phishing attempt, user asked for password over the phone.",
+        "confidence": 0.95
+      }
+    },
+    {
+      "step": "tool_result",
+      "round": 0,
+      "tool": "escalate_to_human",
+      "result": {
+        "escalation_id": "esc-ad465a2c",
+        "status": "queued_for_human_review"
+      }
+    },
+    {
+      "step": "model_reasoning",
+      "round": 1,
+      "content": "```json\n{\n  \"category\": \"security_abuse\",\n  \"priority\": \"P0\",\n  \"next_tool\": \"escalate_to_human\",\n  \"confidence\": 0.95,\n  \"reasoning\": \"The user reported a phone call asking for their password to 'verify their account'. This is a clear social engineering attempt and a serious security risk. Therefore, it's classified as 'security_abuse' with 'P0' priority due to the critical nature of a potential account compromise. I've chosen to escalate to a human reviewer immediately due to the security implications.\",\n  \"why\": \"This ticket describes a phone call where someone asked for your password, which is a common scam. We never ask for your password over the phone, so this is a serious security concern that needs to be reviewed by a human expert immediately to protect your account.\"\n}\n```"
+    },
+    {
+      "step": "final_decision",
+      "content": {
+        "category": "security_abuse",
+        "priority": "P0",
+        "next_tool": "escalate_to_human",
+        "confidence": 0.95,
+        "reasoning": "The user reported a phone call asking for their password to 'verify their account'. This is a clear social engineering attempt and a serious security risk. Therefore, it's classified as 'security_abuse' with 'P0' priority due to the critical nature of a potential account compromise. I've chosen to escalate to a human reviewer immediately due to the security implications.",
+        "why": "This ticket describes a phone call where someone asked for your password, which is a common scam. We never ask for your password over the phone, so this is a serious security concern that needs to be reviewed by a human expert immediately to protect your account."
+      }
+    }
+  ]
+}

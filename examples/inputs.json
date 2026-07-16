@@ -1,101 +1,83 @@
-[{
-
+[
+  {
     "id": "ex-01",
-
     "text": "Hi, the app crashes every single time I try to upload a video over 20MB. Really frustrating, been happening for 3 days.",
-
-    "metadata": {"customer_name": "Priya", "plan": "pro"}
-
+    "metadata": {
+      "customer_name": "Priya",
+      "plan": "pro"
+    }
   },
-
   {
-
     "id": "ex-02",
-
     "text": "I just noticed I was billed twice for my subscription this month, once on the 1st and once on the 2nd. Please refund the extra charge.",
-
-    "metadata": {"customer_name": "Daniel", "plan": "team"}
-
+    "metadata": {
+      "customer_name": "Daniel",
+      "plan": "team"
+    }
   },
-
   {
-
     "id": "ex-03",
-
     "text": "I can't log in anymore, my authenticator app was on a phone I lost last week and I have no backup codes.",
-
-    "metadata": {"customer_name": "Wei", "plan": "free"}
-
+    "metadata": {
+      "customer_name": "Wei",
+      "plan": "free"
+    }
   },
-
   {
-
     "id": "ex-04",
-
     "text": "URGENT - I just got an email saying someone logged into my account from a country I've never been to. I did not do this. Please help immediately, I have sensitive client data in there.",
-
-    "metadata": {"customer_name": "Amara", "plan": "enterprise"}
-
+    "metadata": {
+      "customer_name": "Amara",
+      "plan": "enterprise"
+    }
   },
-
   {
-
     "id": "ex-05",
-
     "text": "It would be really nice if you could add a dark mode option, I use the app at night a lot and the white background is harsh on my eyes.",
-
-    "metadata": {"customer_name": "Tom", "plan": "free"}
-
+    "metadata": {
+      "customer_name": "Tom",
+      "plan": "free"
+    }
   },
-
   {
-
     "id": "ex-06",
-
     "text": "What's the difference between your team plan and enterprise plan? We have about 60 people and need to decide by Friday.",
-
-    "metadata": {"customer_name": "Sana", "plan": "trial"}
-
+    "metadata": {
+      "customer_name": "Sana",
+      "plan": "trial"
+    }
   },
-
   {
-
     "id": "ex-07",
-
     "text": "Export to CSV button just doesn't do anything when I click it. I'm on Safari on a Mac. Chrome works fine on my other laptop though.",
-
-    "metadata": {"customer_name": "Marco", "plan": "pro"}
-
+    "metadata": {
+      "customer_name": "Marco",
+      "plan": "pro"
+    }
   },
-
   {
-
     "id": "ex-08",
-
     "text": "All 45 of our company accounts got locked out at the exact same time this morning. Nobody on our team can work right now, this is costing us real money every minute.",
-
-    "metadata": {"customer_name": "Ops Lead - Jordan", "plan": "enterprise"}
-
+    "metadata": {
+      "customer_name": "Ops Lead - Jordan",
+      "plan": "enterprise"
+    }
   },
-
   {
-
     "id": "ex-09",
-
     "text": "thing broken pls fix asap!!!",
-
-    "metadata": {"customer_name": "", "plan": "free"}
-
+    "metadata": {
+      "customer_name": "",
+      "plan": "free"
+    }
   },
-
   {
-
     "id": "ex-10",
-
     "text": "Just wanted to say the new update looks great, the redesigned dashboard is way cleaner. No issues, just positive feedback.",
-
-    "metadata": {"customer_name": "Elena", "plan": "pro"}
-
+    "metadata": {
+      "customer_name": "Elena",
+      "plan": "pro"
+    }
   },
   {
     "id": "ex-11",

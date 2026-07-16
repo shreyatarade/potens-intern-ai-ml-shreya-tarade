@@ -1,0 +1,63 @@
+{
+  "id": "ex-12",
+  "input": "Can you add an API endpoint to bulk-export all reports as PDF instead of one at a time? Would save my team hours every week.",
+  "metadata": {
+    "customer_name": "Fatima",
+    "plan": "enterprise"
+  },
+  "decision": {
+    "category": "feature_request",
+    "priority": "P2",
+    "next_tool": "draft_acknowledgment",
+    "confidence": 0.85,
+    "reasoning": "The user is requesting a new API endpoint for bulk PDF export of reports, which is a new feature. The knowledge base lookup did not yield relevant results for this specific feature request. The request to save 'hours every week' suggests a significant quality-of-life improvement, but it does not indicate a critical outage, data loss, or immediate financial impact that would warrant a P0 or P1 priority. Therefore, 'feature_request' and 'P2' are the most appropriate classifications. I have enough information to draft an acknowledgment.",
+    "why": "This is a request for a new feature to allow bulk exporting of reports as PDFs via an API, which would make workflows more efficient. It's not a critical issue or a bug, so it's a normal priority feature request."
+  },
+  "trace": [
+    {
+      "step": "input",
+      "content": "TICKET:\nCan you add an API endpoint to bulk-export all reports as PDF instead of one at a time? Would save my team hours every week.\n\nMETADATA:\n{\n  \"customer_name\": \"Fatima\",\n  \"plan\": \"enterprise\"\n}"
+    },
+    {
+      "step": "tool_call",
+      "round": 0,
+      "tool": "knowledge_base_lookup",
+      "arguments": {
+        "query": "bulk export reports PDF API"
+      }
+    },
+    {
+      "step": "tool_result",
+      "round": 0,
+      "tool": "knowledge_base_lookup",
+      "result": {
+        "query": "bulk export reports PDF API",
+        "matches_found": 1,
+        "matches": [
+          {
+            "id": "kb-006",
+            "title": "Export/download not working in Safari",
+            "category_hint": "bug_report",
+            "resolution": "Known Safari-specific popup-blocker issue. Workaround: allow pop-ups for the site or use Chrome/Firefox."
+          }
+        ]
+      }
+    },
+    {
+      "step": "model_reasoning",
+      "round": 1,
+      "content": "{\n  \"category\": \"feature_request\",\n  \"priority\": \"P2\",\n  \"next_tool\": \"draft_acknowledgment\",\n  \"confidence\": 0.85,\n  \"reasoning\": \"The user is requesting a new API endpoint for bulk PDF export of reports, which is a new feature. The knowledge base lookup did not yield relevant results for this specific feature request. The request to save 'hours every week' suggests a significant quality-of-life improvement, but it does not indicate a critical outage, data loss, or immediate financial impact that would warrant a P0 or P1 priority. Therefore, 'feature_request' and 'P2' are the most appropriate classifications. I have enough information to draft an acknowledgment.\",\n  \"why\": \"This is a request for a new feature to allow bulk exporting of reports as PDFs via an API, which would make workflows more efficient. It's not a critical issue or a bug, so it's a normal priority feature request.\"\n}"
+    },
+    {
+      "step": "final_decision",
+      "content": {
+        "category": "feature_request",
+        "priority": "P2",
+        "next_tool": "draft_acknowledgment",
+        "confidence": 0.85,
+        "reasoning": "The user is requesting a new API endpoint for bulk PDF export of reports, which is a new feature. The knowledge base lookup did not yield relevant results for this specific feature request. The request to save 'hours every week' suggests a significant quality-of-life improvement, but it does not indicate a critical outage, data loss, or immediate financial impact that would warrant a P0 or P1 priority. Therefore, 'feature_request' and 'P2' are the most appropriate classifications. I have enough information to draft an acknowledgment.",
+        "why": "This is a request for a new feature to allow bulk exporting of reports as PDFs via an API, which would make workflows more efficient. It's not a critical issue or a bug, so it's a normal priority feature request."
+      }
+    }
+  ]
+}
