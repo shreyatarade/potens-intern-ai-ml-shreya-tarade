@@ -1,142 +1,396 @@
-# Triage Agent (Gemini, real tool calling)
+# AI Support Ticket Triage Agent using Google Gemini Function Calling
 
-An agentic system that takes a free-text ticket (complaint / request / bug
-report) and produces a structured triage decision by actually calling tools
-via Gemini's function-calling API — not by string-matching keywords.
+## Overview
+
+The **AI Support Ticket Triage Agent** is an intelligent support ticket classification system built using **Google Gemini's Function Calling API**. It automatically analyzes customer support tickets and produces a structured decision by using real tool calling instead of relying only on keyword matching.
+
+The agent first understands the customer's issue, decides whether additional information is needed, calls the appropriate tools, and finally returns a structured response containing:
+
+```json
+{
+  "category": "",
+  "priority": "",
+  "next_tool": "",
+  "confidence": "",
+  "reasoning": "",
+  "why": ""
+}
+```
+
+This project demonstrates how Large Language Models can interact with external tools to make better and more reliable decisions.
+
+---
+
+# Features
+
+- Automatic support ticket classification
+- Google Gemini Function Calling
+- Knowledge Base search
+- Similar ticket retrieval
+- Customer acknowledgment generation
+- Human escalation for sensitive or low-confidence tickets
+- Complete reasoning trace for every decision
+- Interactive Streamlit web application
+
+---
+
+# Problem Statement
+
+Customer support teams receive hundreds of tickets every day. Manually reading and categorizing each ticket takes time and can delay responses.
+
+This project automates the first step of the support process by:
+
+- Understanding the customer's issue
+- Identifying the ticket category
+- Assigning the correct priority
+- Deciding the next action
+- Explaining the reasoning behind every decision
+
+---
+
+# Ticket Categories
+
+The agent classifies every ticket into one of the following categories:
+
+| Category | Description |
+|----------|-------------|
+| bug_report | Product bugs or application crashes |
+| billing_issue | Payment, invoice or refund related issues |
+| account_access | Login problems, password reset, account lockout |
+| security_abuse | Security incidents, phishing or unauthorized access |
+| feature_request | Requests for new features or improvements |
+| general_inquiry | General questions or customer feedback |
+
+---
+
+# Priority Levels
+
+### P0 (Critical)
+
+Used for issues that require immediate attention.
+
+Examples:
+
+- Security breach
+- Data loss
+- Complete service outage
+
+---
+
+### P1 (High)
+
+Used when a customer cannot continue using an important feature.
+
+Examples:
+
+- Login failure
+- Billing problems
+- Core application crashes
+
+---
+
+### P2 (Normal)
+
+Used for non-critical requests.
+
+Examples:
+
+- Feature requests
+- General questions
+- Minor bugs
+- Feedback
+
+---
+
+# Available Tools
+
+The AI agent can call the following tools while processing a ticket.
+
+## 1. Knowledge Base Lookup
+
+```python
+knowledge_base_lookup(query)
+```
+
+Searches the local knowledge base to find known issues, FAQs and possible resolutions.
+
+---
+
+## 2. Similar Ticket Search
+
+```python
+similar_ticket_search(query)
+```
+
+Searches previously resolved tickets to find similar issues and their solutions.
+
+---
+
+## 3. Draft Acknowledgment
+
+```python
+draft_acknowledgment(customer_name, category, priority, summary)
+```
+
+Creates a customer acknowledgment message with an estimated response time based on the ticket priority.
+
+---
+
+## 4. Escalate to Human
+
+```python
+escalate_to_human(reason, confidence)
+```
+
+Escalates sensitive or low-confidence tickets to a human support agent.
+
+---
+
+# How the Agent Works
 
 ```
-{ category, priority, next_tool, confidence, reasoning, why }
+Customer Ticket
+       │
+       ▼
+Google Gemini
+(Function Calling)
+       │
+       ▼
+Chooses Required Tool(s)
+       │
+       ▼
+Knowledge Base
+Past Tickets
+Acknowledgment
+Human Escalation
+       │
+       ▼
+Receives Tool Results
+       │
+       ▼
+Final Decision
 ```
 
-Runs entirely on Google Gemini's **free tier** (`gemini-2.0-flash`), no
-billing account required — get a key at https://aistudio.google.com/apikey.
+The final decision includes:
 
-## Why "ticket triage"
+- Category
+- Priority
+- Next Tool
+- Confidence Score
+- Reasoning
+- Plain-English Explanation
 
-I framed the input as a support ticket because it's a domain where the four
-required pieces (category / priority / next-action / reasoning) map onto
-something a real support team actually needs, and where "looking things up
-before deciding" (known bugs, past precedent) is a genuinely useful step
-rather than a contrived one.
+---
 
-## Categories & priority scheme
+# Project Structure
 
-**Categories:** `bug_report`, `billing_issue`, `account_access`,
-`security_abuse`, `feature_request`, `general_inquiry`
-(defined in `src/schema.py`, imported everywhere so agent/baseline can't drift)
+```
+potens-intern-ai-ml-shreya-tarade
+│
+├── app.py
+├── README.md
+├── requirements.txt
+│
+├── data
+│   ├── knowledge_base.json
+│   └── past_tickets.json
+│
+├── examples
+│   ├── inputs.json
+│   ├── run_examples.py
+│   ├── compare_baseline.py
+│   └── outputs
+│       ├── ex-01.json
+│       ├── ex-02.json
+│       ├── ...
+│       └── ex-12.json
+│
+└── src
+    ├── agent.py
+    ├── baseline.py
+    ├── schema.py
+    └── tools.py
+```
 
-**Priority:**
-- **P0** — active security incident, data loss, full outage, or money
-  already lost at scale. Needs a human *now*.
-- **P1** — a single user is materially blocked (locked out, core feature
-  broken, real money on the line for them) but contained.
-- **P2** — feature requests, cosmetic bugs, general questions — normal queue.
+---
 
-## The three (+one stretch) tools
+# Installation
 
-| Tool | What it really does |
-|---|---|
-| `knowledge_base_lookup(query)` | Searches a local JSON knowledge base of known bugs/FAQs for matches, returns real resolutions |
-| `similar_ticket_search(query, top_k)` | Searches a local JSON archive of past resolved tickets for precedent (category/priority/resolution) |
-| `draft_acknowledgment(customer_name, category, priority, summary)` | Actually drafts a customer-facing reply with an SLA-based response-time estimate |
-| `escalate_to_human(reason, confidence)` *(stretch)* | Logs a ticket to `human_escalations.log` for manual review when confidence is low or the topic is sensitive |
-
-These are declared as real Gemini function schemas in `src/tools.py`
-(`FUNCTION_DECLARATIONS`). Gemini decides at runtime whether to call them,
-which one(s), and with what arguments — `src/agent.py` just executes
-whatever the model asks for and feeds the real result back in a loop
-(`MAX_TOOL_ROUNDS` as a safety valve against infinite loops).
-
-## Reasoning trace
-
-Every run returns `(decision, trace)`. `trace` is a list with one entry per:
-`input → model_reasoning → tool_call → tool_result → ... → final_decision`,
-so you can see exactly what the model considered, which tools it called,
-what came back, and why it landed where it did. Nothing is hidden behind
-just the final JSON. The Streamlit UI (`app.py`) renders this as an
-expandable tree.
-
-## Setup
+## Clone the repository
 
 ```bash
-python -m venv .venv && source .venv/bin/activate   # optional but recommended
-pip install -r requirements.txt
-cp .env.example .env      # then paste your free key from https://aistudio.google.com/apikey
+git clone <repository-url>
+cd potens-intern-ai-ml-shreya-tarade
 ```
 
-## Running it
+---
 
-**Run the 12 example tickets through the agent** (writes one JSON file per
-example, including the full trace, to `examples/outputs/`):
+## Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+---
+
+## Activate the virtual environment
+
+### Windows PowerShell
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+---
+
+## Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## Create a `.env` file
+
+Create a file named `.env` in the project root.
+
+```env
+GEMINI_API_KEY=YOUR_API_KEY
+```
+
+You can generate a free API key from **Google AI Studio**.
+
+---
+
+# Requirements
+
+The project uses the following Python packages.
+
+```txt
+google-genai>=1.30.0
+streamlit>=1.35.0
+python-dotenv>=1.0.0
+```
+
+---
+
+# Running the Project
+
+## Run all sample tickets
+
 ```bash
 python -m examples.run_examples
 ```
 
-**Stretch: compare against a single-prompt (no-tools) baseline** on the same
-tickets (run the above first):
-```bash
-python -m examples.compare_baseline
-# see examples/outputs/comparison.md
+This processes all sample tickets and stores the outputs inside:
+
+```
+examples/outputs/
 ```
 
-**Stretch: interactive UI with the trace rendered as a tree:**
+Each output file contains:
+
+- Input ticket
+- Metadata
+- Final decision
+- Tool calls
+- Tool results
+- Complete reasoning trace
+
+---
+
+## Launch the Streamlit Application
+
 ```bash
 streamlit run app.py
 ```
 
-## Design decisions
+The web interface allows users to enter a support ticket and view the AI agent's complete reasoning process.
 
-- **Plain dicts over pydantic/jsonschema** for the output contract
-  (`src/schema.py::validate_decision`) — keeps the dependency list to just
-  `google-generativeai`, `python-dotenv`, `streamlit`. Validation problems
-  are collected as warnings in the trace rather than raised, so a slightly
-  malformed model output still surfaces for inspection instead of crashing.
-- **Local JSON files as the "world"** for the KB and past-tickets tools
-  instead of a real database — keeps the project runnable with zero
-  external services, while the tool-calling mechanics are identical to
-  what you'd do against a real API/DB.
-- **`escalate_to_human` is a real tool, not a hardcoded confidence check.**
-  The system prompt tells the model to call it below ~0.5 confidence or for
-  security/legal-sensitive topics; the model decides, it's not string-matched.
-- **`next_tool` vs. tools called during reasoning are different things.**
-  The agent can call `knowledge_base_lookup` / `similar_ticket_search` any
-  number of times while figuring out the answer; `next_tool` in the final
-  JSON is the model's recommended *next action* for whoever/whatever
-  processes this ticket afterward.
-- **`ex-09` (`"thing broken pls fix asap!!!"`) is intentionally garbage
-  input** — it's there to exercise the low-confidence escalation path.
+---
 
-## What's broken / unfinished
+## Compare with Baseline Model
 
-- I could not generate `examples/outputs/*.json` inside this build
-  environment — it has no network access to Google's API. Run
-  `python -m examples.run_examples` yourself once you've added your key;
-  it takes under a minute for all 12 examples on the free tier.
-- No automated retry if the model's final JSON is malformed twice in a
-  row — it currently falls back to a safe `escalate_to_human` default
-  decision rather than re-prompting. A retry-with-error-feedback loop
-  would be a quick improvement.
-- The KB/past-ticket "search" tools use simple keyword overlap, not
-  embeddings — fine for a demo dataset of 6-8 entries, would need real
-  vector search to scale.
-- No persistence/database for the escalation log beyond an append-only
-  text file.
+```bash
+python -m examples.compare_baseline
+```
 
-## What I'd build next
+This compares the tool-calling agent with a baseline classifier that performs classification without using any tools.
 
-- Swap the keyword-overlap search tools for embedding-based retrieval
-  (e.g. Gemini's embedding endpoint) once the KB/ticket archive is bigger
-  than a toy dataset.
-- A feedback loop: when a human resolves an escalated ticket, write it
-  back into `past_tickets.json` so `similar_ticket_search` gets smarter
-  over time.
-- Retry-with-feedback when the model's JSON fails to parse, instead of
-  falling straight back to escalation.
+> Note: On the free Gemini API tier, this script may occasionally hit rate limits and require retrying later.
 
-## AI use log
+---
 
-- **Claude (Anthropic, this conversation)** — used to design and write the
-  entire project (schema, tools, agent loop, baseline, examples, Streamlit
-  UI, this README) from the assignment brief. Approx. a few thousand tokens
-  across one extended session. I did not have separate Cursor/Copilot/ChatGPT
-  sessions for this — all code in this repo came from this Claude conversation.
+# Sample Dataset
+
+The project contains **12 sample customer support tickets** covering different scenarios, including:
+
+- Application crashes
+- Billing issues
+- Login problems
+- Security incidents
+- Feature requests
+- Product feedback
+- General inquiries
+
+Each example has its corresponding output stored in:
+
+```
+examples/outputs/
+```
+
+---
+
+# Design Decisions
+
+Some important design choices made during development:
+
+- Google Gemini Function Calling is used instead of manually selecting tools.
+- The knowledge base and previous tickets are stored in JSON files for simplicity.
+- Validation rules are centralized in `schema.py`.
+- Human escalation is implemented as a separate tool.
+- Every decision includes a complete reasoning trace to improve transparency and debugging.
+
+---
+
+# Current Limitations
+
+- Knowledge base search uses keyword matching.
+- Similar ticket search is based on word overlap instead of semantic search.
+- Escalations are stored in a log file instead of a database.
+- Internet connection is required to access the Gemini API.
+- The baseline comparison may occasionally be affected by Gemini free-tier rate limits.
+
+---
+
+# Future Improvements
+
+- Add embedding-based semantic search.
+- Store resolved tickets automatically to improve future retrieval.
+- Retry automatically when invalid JSON is generated.
+- Replace JSON files with a database.
+- Add authentication and multi-user support.
+- Improve search using vector databases.
+
+---
+
+# Technologies Used
+
+- Python
+- Google Gemini API (gemini-2.0-flash)
+- Google GenAI SDK
+- Streamlit
+- Python Dotenv
+- JSON
+- Git
+- GitHub
+
+---
+
+# Author
+
+**Shreya Tarade**
+
+B.Tech Information Technology  
+Vishwakarma Institute of Technology, Pune
