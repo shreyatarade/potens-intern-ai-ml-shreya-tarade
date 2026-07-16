@@ -1,0 +1,63 @@
+{
+  "id": "ex-08",
+  "input": "All 45 of our company accounts got locked out at the exact same time this morning. Nobody on our team can work right now, this is costing us real money every minute.",
+  "metadata": {
+    "customer_name": "Ops Lead - Jordan",
+    "plan": "enterprise"
+  },
+  "decision": {
+    "category": "account_access",
+    "priority": "P0",
+    "next_tool": "escalate_to_human",
+    "confidence": 0.95,
+    "reasoning": "The user reported that 45 company accounts are locked out, preventing their team from working and costing them money. This indicates a critical issue with a widespread impact. The knowledge base lookup returned a result related to '2FA reset requests' which hints at 'account_access', but does not provide a direct resolution for a mass lockout. Given the severity (45 accounts, costing real money, enterprise plan), the priority is P0 (Critical - full outage, money already lost/charged incorrectly at scale). The category is 'account_access'. Due to the critical nature and widespread impact, this ticket needs immediate human intervention, thus 'escalate_to_human' is the appropriate next tool.",
+    "why": "This is a critical issue affecting many accounts and costing your company money. We need to escalate this immediately to a human agent who can investigate and resolve the mass account lockout."
+  },
+  "trace": [
+    {
+      "step": "input",
+      "content": "TICKET:\nAll 45 of our company accounts got locked out at the exact same time this morning. Nobody on our team can work right now, this is costing us real money every minute.\n\nMETADATA:\n{\n  \"customer_name\": \"Ops Lead - Jordan\",\n  \"plan\": \"enterprise\"\n}"
+    },
+    {
+      "step": "tool_call",
+      "round": 0,
+      "tool": "knowledge_base_lookup",
+      "arguments": {
+        "query": "45 company accounts locked out"
+      }
+    },
+    {
+      "step": "tool_result",
+      "round": 0,
+      "tool": "knowledge_base_lookup",
+      "result": {
+        "query": "45 company accounts locked out",
+        "matches_found": 1,
+        "matches": [
+          {
+            "id": "kb-003",
+            "title": "2FA reset requests",
+            "category_hint": "account_access",
+            "resolution": "Standard identity-verification flow required before disabling 2FA. Cannot be done from a support macro alone."
+          }
+        ]
+      }
+    },
+    {
+      "step": "model_reasoning",
+      "round": 1,
+      "content": "{\n  \"category\": \"account_access\",\n  \"priority\": \"P0\",\n  \"next_tool\": \"escalate_to_human\",\n  \"confidence\": 0.95,\n  \"reasoning\": \"The user reported that 45 company accounts are locked out, preventing their team from working and costing them money. This indicates a critical issue with a widespread impact. The knowledge base lookup returned a result related to '2FA reset requests' which hints at 'account_access', but does not provide a direct resolution for a mass lockout. Given the severity (45 accounts, costing real money, enterprise plan), the priority is P0 (Critical - full outage, money already lost/charged incorrectly at scale). The category is 'account_access'. Due to the critical nature and widespread impact, this ticket needs immediate human intervention, thus 'escalate_to_human' is the appropriate next tool.\",\n  \"why\": \"This is a critical issue affecting many accounts and costing your company money. We need to escalate this immediately to a human agent who can investigate and resolve the mass account lockout.\"\n}"
+    },
+    {
+      "step": "final_decision",
+      "content": {
+        "category": "account_access",
+        "priority": "P0",
+        "next_tool": "escalate_to_human",
+        "confidence": 0.95,
+        "reasoning": "The user reported that 45 company accounts are locked out, preventing their team from working and costing them money. This indicates a critical issue with a widespread impact. The knowledge base lookup returned a result related to '2FA reset requests' which hints at 'account_access', but does not provide a direct resolution for a mass lockout. Given the severity (45 accounts, costing real money, enterprise plan), the priority is P0 (Critical - full outage, money already lost/charged incorrectly at scale). The category is 'account_access'. Due to the critical nature and widespread impact, this ticket needs immediate human intervention, thus 'escalate_to_human' is the appropriate next tool.",
+        "why": "This is a critical issue affecting many accounts and costing your company money. We need to escalate this immediately to a human agent who can investigate and resolve the mass account lockout."
+      }
+    }
+  ]
+}

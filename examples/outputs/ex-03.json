@@ -9,9 +9,9 @@
     "category": "account_access",
     "priority": "P1",
     "next_tool": "escalate_to_human",
-    "confidence": 0.9,
-    "reasoning": "The user is unable to log in due to a lost authenticator app and no backup codes. A knowledge base lookup for 'lost authenticator app no backup codes' revealed that '2FA reset requests' require a 'Standard identity-verification flow' and 'Cannot be done from a support macro alone.' This confirms that human intervention is required to assist the customer with account recovery.",
-    "why": "The customer is locked out of their account because they lost their authenticator app and doesn't have backup codes. This requires a secure identity verification process that can only be handled by a human agent to ensure their account is protected while helping them regain access."
+    "confidence": 0.95,
+    "reasoning": "The user cannot log in due to a lost authenticator app and no backup codes. This is a clear account access issue. The knowledge base indicates that a standard identity verification flow is required and cannot be handled by a support macro alone, confirming the need to escalate to a human. This materially blocks the user, making it a P1 priority.",
+    "why": "This ticket is about a user who can't log into their account because they lost their phone with their authenticator app and don't have backup codes. This is a high-priority issue that needs a human to help the customer regain access after verifying their identity."
   },
   "trace": [
     {
@@ -46,7 +46,7 @@
     {
       "step": "model_reasoning",
       "round": 1,
-      "content": "{\n  \"category\": \"account_access\",\n  \"priority\": \"P1\",\n  \"next_tool\": \"escalate_to_human\",\n  \"confidence\": 0.9,\n  \"reasoning\": \"The user is unable to log in due to a lost authenticator app and no backup codes. A knowledge base lookup for 'lost authenticator app no backup codes' revealed that '2FA reset requests' require a 'Standard identity-verification flow' and 'Cannot be done from a support macro alone.' This confirms that human intervention is required to assist the customer with account recovery.\",\n  \"why\": \"The customer is locked out of their account because they lost their authenticator app and doesn't have backup codes. This requires a secure identity verification process that can only be handled by a human agent to ensure their account is protected while helping them regain access.\"\n}"
+      "content": "{\n  \"category\": \"account_access\",\n  \"priority\": \"P1\",\n  \"next_tool\": \"escalate_to_human\",\n  \"confidence\": 0.95,\n  \"reasoning\": \"The user cannot log in due to a lost authenticator app and no backup codes. This is a clear account access issue. The knowledge base indicates that a standard identity verification flow is required and cannot be handled by a support macro alone, confirming the need to escalate to a human. This materially blocks the user, making it a P1 priority.\",\n  \"why\": \"This ticket is about a user who can't log into their account because they lost their phone with their authenticator app and don't have backup codes. This is a high-priority issue that needs a human to help the customer regain access after verifying their identity.\"\n}"
     },
     {
       "step": "final_decision",
@@ -54,9 +54,9 @@
         "category": "account_access",
         "priority": "P1",
         "next_tool": "escalate_to_human",
-        "confidence": 0.9,
-        "reasoning": "The user is unable to log in due to a lost authenticator app and no backup codes. A knowledge base lookup for 'lost authenticator app no backup codes' revealed that '2FA reset requests' require a 'Standard identity-verification flow' and 'Cannot be done from a support macro alone.' This confirms that human intervention is required to assist the customer with account recovery.",
-        "why": "The customer is locked out of their account because they lost their authenticator app and doesn't have backup codes. This requires a secure identity verification process that can only be handled by a human agent to ensure their account is protected while helping them regain access."
+        "confidence": 0.95,
+        "reasoning": "The user cannot log in due to a lost authenticator app and no backup codes. This is a clear account access issue. The knowledge base indicates that a standard identity verification flow is required and cannot be handled by a support macro alone, confirming the need to escalate to a human. This materially blocks the user, making it a P1 priority.",
+        "why": "This ticket is about a user who can't log into their account because they lost their phone with their authenticator app and don't have backup codes. This is a high-priority issue that needs a human to help the customer regain access after verifying their identity."
       }
     }
   ]

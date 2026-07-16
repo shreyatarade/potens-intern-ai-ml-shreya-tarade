@@ -1,0 +1,82 @@
+{
+  "id": "ex-06",
+  "input": "What's the difference between your team plan and enterprise plan? We have about 60 people and need to decide by Friday.",
+  "metadata": {
+    "customer_name": "Sana",
+    "plan": "trial"
+  },
+  "decision": {
+    "category": "general_inquiry",
+    "priority": "P2",
+    "next_tool": "escalate_to_human",
+    "confidence": 0.4,
+    "reasoning": "The user is asking a direct question about the difference between team and enterprise plans. I first tried `knowledge_base_lookup` for a direct comparison, but it returned no matches. Then I tried `similar_ticket_search` to see how similar queries were handled, but the result was irrelevant. Since I cannot provide the specific information requested, and the user has a deadline, it's best to escalate to a human. My confidence is low because I couldn't find the necessary information to answer the user's question.",
+    "why": "This ticket is about understanding the differences between our team and enterprise plans, and since I couldn't find the detailed information needed to answer, I need to pass it to a human who can help Sana directly."
+  },
+  "trace": [
+    {
+      "step": "input",
+      "content": "TICKET:\nWhat's the difference between your team plan and enterprise plan? We have about 60 people and need to decide by Friday.\n\nMETADATA:\n{\n  \"customer_name\": \"Sana\",\n  \"plan\": \"trial\"\n}"
+    },
+    {
+      "step": "tool_call",
+      "round": 0,
+      "tool": "knowledge_base_lookup",
+      "arguments": {
+        "query": "difference between team plan and enterprise plan"
+      }
+    },
+    {
+      "step": "tool_result",
+      "round": 0,
+      "tool": "knowledge_base_lookup",
+      "result": {
+        "query": "difference between team plan and enterprise plan",
+        "matches_found": 0,
+        "matches": []
+      }
+    },
+    {
+      "step": "tool_call",
+      "round": 1,
+      "tool": "similar_ticket_search",
+      "arguments": {
+        "query": "difference between team plan and enterprise plan, team plan vs enterprise plan features"
+      }
+    },
+    {
+      "step": "tool_result",
+      "round": 1,
+      "tool": "similar_ticket_search",
+      "result": {
+        "query": "difference between team plan and enterprise plan, team plan vs enterprise plan features",
+        "matches_found": 1,
+        "matches": [
+          {
+            "id": "t-1003",
+            "text": "I can't log in, it says my 2FA code is invalid and I lost my old phone.",
+            "category": "account_access",
+            "priority": "P1",
+            "resolution_summary": "Identity verified via backup email, 2FA reset manually by support."
+          }
+        ]
+      }
+    },
+    {
+      "step": "model_reasoning",
+      "round": 2,
+      "content": "{\n  \"category\": \"general_inquiry\",\n  \"priority\": \"P2\",\n  \"next_tool\": \"escalate_to_human\",\n  \"confidence\": 0.4,\n  \"reasoning\": \"The user is asking a direct question about the difference between team and enterprise plans. I first tried `knowledge_base_lookup` for a direct comparison, but it returned no matches. Then I tried `similar_ticket_search` to see how similar queries were handled, but the result was irrelevant. Since I cannot provide the specific information requested, and the user has a deadline, it's best to escalate to a human. My confidence is low because I couldn't find the necessary information to answer the user's question.\",\n  \"why\": \"This ticket is about understanding the differences between our team and enterprise plans, and since I couldn't find the detailed information needed to answer, I need to pass it to a human who can help Sana directly.\"\n}"
+    },
+    {
+      "step": "final_decision",
+      "content": {
+        "category": "general_inquiry",
+        "priority": "P2",
+        "next_tool": "escalate_to_human",
+        "confidence": 0.4,
+        "reasoning": "The user is asking a direct question about the difference between team and enterprise plans. I first tried `knowledge_base_lookup` for a direct comparison, but it returned no matches. Then I tried `similar_ticket_search` to see how similar queries were handled, but the result was irrelevant. Since I cannot provide the specific information requested, and the user has a deadline, it's best to escalate to a human. My confidence is low because I couldn't find the necessary information to answer the user's question.",
+        "why": "This ticket is about understanding the differences between our team and enterprise plans, and since I couldn't find the detailed information needed to answer, I need to pass it to a human who can help Sana directly."
+      }
+    }
+  ]
+}

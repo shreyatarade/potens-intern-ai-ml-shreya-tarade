@@ -1,0 +1,56 @@
+{
+  "id": "ex-09",
+  "input": "thing broken pls fix asap!!!",
+  "metadata": {
+    "customer_name": "",
+    "plan": "free"
+  },
+  "decision": {
+    "category": "general_inquiry",
+    "priority": "P2",
+    "next_tool": "escalate_to_human",
+    "confidence": 0.2,
+    "reasoning": "The ticket 'thing broken pls fix asap!!!' is extremely vague and provides no details about what is broken or the impact. It is impossible to confidently determine a specific category or priority without more information. Given the low confidence, the ticket has been escalated to a human reviewer to gather more details from the customer.",
+    "why": "This ticket doesn't have enough information for me to understand what's wrong. A human will need to reach out to the customer to get more details before we can fix it."
+  },
+  "trace": [
+    {
+      "step": "input",
+      "content": "TICKET:\nthing broken pls fix asap!!!\n\nMETADATA:\n{\n  \"customer_name\": \"\",\n  \"plan\": \"free\"\n}"
+    },
+    {
+      "step": "tool_call",
+      "round": 0,
+      "tool": "escalate_to_human",
+      "arguments": {
+        "confidence": 0.2,
+        "reason": "The ticket is too vague (\"thing broken pls fix asap!!!\") to determine category or priority with sufficient confidence. More information is needed from the customer."
+      }
+    },
+    {
+      "step": "tool_result",
+      "round": 0,
+      "tool": "escalate_to_human",
+      "result": {
+        "escalation_id": "esc-3c84959e",
+        "status": "queued_for_human_review"
+      }
+    },
+    {
+      "step": "model_reasoning",
+      "round": 1,
+      "content": "```json\n{\n  \"category\": \"general_inquiry\",\n  \"priority\": \"P2\",\n  \"next_tool\": \"escalate_to_human\",\n  \"confidence\": 0.2,\n  \"reasoning\": \"The ticket 'thing broken pls fix asap!!!' is extremely vague and provides no details about what is broken or the impact. It is impossible to confidently determine a specific category or priority without more information. Given the low confidence, the ticket has been escalated to a human reviewer to gather more details from the customer.\",\n  \"why\": \"This ticket doesn't have enough information for me to understand what's wrong. A human will need to reach out to the customer to get more details before we can fix it.\"\n}\n```"
+    },
+    {
+      "step": "final_decision",
+      "content": {
+        "category": "general_inquiry",
+        "priority": "P2",
+        "next_tool": "escalate_to_human",
+        "confidence": 0.2,
+        "reasoning": "The ticket 'thing broken pls fix asap!!!' is extremely vague and provides no details about what is broken or the impact. It is impossible to confidently determine a specific category or priority without more information. Given the low confidence, the ticket has been escalated to a human reviewer to gather more details from the customer.",
+        "why": "This ticket doesn't have enough information for me to understand what's wrong. A human will need to reach out to the customer to get more details before we can fix it."
+      }
+    }
+  ]
+}
